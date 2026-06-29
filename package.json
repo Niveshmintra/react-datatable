@@ -1,6 +1,6 @@
 {
   "name": "@niveshmintra/react-datatable",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Headless, dependency-free React data table. Bring your own data source and styles.",
   "license": "MIT",
   "author": "Niveshmintra",
