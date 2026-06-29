@@ -1,0 +1,198 @@
+/**
+ * Opt-in default theme for @niveshmintra/react-datatable.
+ * Import once: `import '@niveshmintra/react-datatable/styles.css'`.
+ * All values are CSS variables — override on `.rdt-root` or a parent.
+ */
+.rdt-root {
+  --rdt-border: #e5e7eb;
+  --rdt-bg: #ffffff;
+  --rdt-fg: #111827;
+  --rdt-muted: #6b7280;
+  --rdt-header-bg: #f9fafb;
+  --rdt-row-hover: #f3f4f6;
+  --rdt-row-selected: #eff6ff;
+  --rdt-accent: #2563eb;
+  --rdt-radius: 8px;
+  --rdt-font: inherit;
+
+  color: var(--rdt-fg);
+  font-family: var(--rdt-font);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .rdt-root:not(.rdt-light) {
+    --rdt-border: #374151;
+    --rdt-bg: #111827;
+    --rdt-fg: #f3f4f6;
+    --rdt-muted: #9ca3af;
+    --rdt-header-bg: #1f2937;
+    --rdt-row-hover: #1f2937;
+    --rdt-row-selected: #1e3a5f;
+    --rdt-accent: #60a5fa;
+  }
+}
+
+.rdt-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rdt-search {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rdt-border);
+  border-radius: var(--rdt-radius);
+  background: var(--rdt-bg);
+  color: var(--rdt-fg);
+  font: inherit;
+  min-width: 220px;
+}
+
+.rdt-search:focus-visible {
+  outline: 2px solid var(--rdt-accent);
+  outline-offset: 1px;
+}
+
+.rdt-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--rdt-border);
+  border-radius: var(--rdt-radius);
+}
+
+.rdt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.rdt-th,
+.rdt-td {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rdt-border);
+  white-space: nowrap;
+}
+
+.rdt-th {
+  background: var(--rdt-header-bg);
+  font-weight: 600;
+  color: var(--rdt-muted);
+  position: sticky;
+  top: 0;
+}
+
+.rdt-th--select,
+.rdt-td--select {
+  width: 1%;
+  text-align: center;
+}
+
+.rdt-th-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.rdt-th-button:focus-visible {
+  outline: 2px solid var(--rdt-accent);
+  outline-offset: 2px;
+}
+
+.rdt-sort-icon {
+  font-size: 0.7em;
+  color: var(--rdt-accent);
+}
+
+.rdt-sort-icon--idle {
+  color: var(--rdt-muted);
+  opacity: 0.5;
+}
+
+.rdt-tr:hover {
+  background: var(--rdt-row-hover);
+}
+
+.rdt-tr--selected {
+  background: var(--rdt-row-selected);
+}
+
+.rdt-tr--clickable {
+  cursor: pointer;
+}
+
+.rdt-tr:last-child .rdt-td {
+  border-bottom: none;
+}
+
+.rdt-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--rdt-muted);
+}
+
+.rdt-th--pin-left,
+.rdt-td--pin-left {
+  position: sticky;
+  left: 0;
+  background: var(--rdt-bg);
+  z-index: 1;
+}
+
+.rdt-th--pin-right,
+.rdt-td--pin-right {
+  position: sticky;
+  right: 0;
+  background: var(--rdt-bg);
+  z-index: 1;
+}
+
+.rdt-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.rdt-pagination-info {
+  color: var(--rdt-muted);
+  font-size: 0.8125rem;
+}
+
+.rdt-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rdt-page-size,
+.rdt-page-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--rdt-border);
+  border-radius: var(--rdt-radius);
+  background: var(--rdt-bg);
+  color: var(--rdt-fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rdt-page-btn:hover:not(:disabled) {
+  border-color: var(--rdt-accent);
+  color: var(--rdt-accent);
+}
+
+.rdt-page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
