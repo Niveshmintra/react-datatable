@@ -2,11 +2,13 @@
 
 > Headless, dependency-free React data table. Bring your own data source and styles.
 
+[![npm version](https://img.shields.io/npm/v/@niveshmintra/react-datatable)](https://www.npmjs.com/package/@niveshmintra/react-datatable)
+[![CI](https://github.com/Niveshmintra/react-datatable/actions/workflows/ci.yml/badge.svg)](https://github.com/Niveshmintra/react-datatable/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@niveshmintra/react-datatable)](./LICENSE)
+
 Server-side or client-side sorting, pagination, search, and row selection — with
 zero runtime dependencies. The core (`useDataTable`) renders nothing; you own the
 markup. A styled `<DataTable>` component and an opt-in theme ship on top.
-
-> ⚠️ **Pre-release (`0.0.0`).** API may change. Rename the package scope before publishing.
 
 ## Install
 
@@ -52,6 +54,22 @@ The data source is a single async function `(state) => { rows, total }`. Impleme
 it with `fetch`, axios, Inertia, GraphQL — anything. The package knows nothing
 about your backend.
 
+> ⚠️ **Server-mode gotcha:** memoize the data source. A `dataSource` created inline
+> in render is a new reference every render → infinite refetch loop. Wrap it in
+> `useMemo` (or define it outside the component).
+
+## Styled component
+
+```tsx
+import { DataTable } from '@niveshmintra/react-datatable';
+import '@niveshmintra/react-datatable/styles.css'; // opt-in theme
+
+<DataTable columns={columns} data={data} enableRowSelection />
+```
+
+Every slot is overridable via the `classNames` prop, and all elements carry stable
+`rdt-*` class names — the component never depends on the theme CSS.
+
 ## Status
 
 | Feature | State |
@@ -60,8 +78,8 @@ about your backend.
 | Client sort / page / search / select | ✅ |
 | Server mode via `DataSource` | ✅ |
 | REST helper | ✅ |
-| Styled `<DataTable>` component | 🚧 next |
-| Opt-in theme CSS | 🚧 next |
+| Styled `<DataTable>` component | ✅ |
+| Opt-in theme CSS | ✅ |
 | Column resize / reorder / virtualization | ⏳ later |
 
 ## License
