@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { DataTable } from '../src/components/DataTable';
 import type { ColumnDef } from '../src/core/types';
 
@@ -79,7 +79,8 @@ describe('<DataTable>', () => {
     const search = screen.getByLabelText('Search table');
     fireEvent.change(search, { target: { value: 'alice' } });
     const body = screen.getByRole('table');
-    await within(body).findByText('Alice');
-    expect(within(body).queryByText('Charlie')).toBeNull();
+    // Wait for the debounced filter to apply: Charlie drops out, Alice stays.
+    await waitFor(() => expect(within(body).queryByText('Charlie')).toBeNull());
+    expect(within(body).queryByText('Alice')).not.toBeNull();
   });
 });
